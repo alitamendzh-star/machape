@@ -1,1 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi machape 🦝</title>
 
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        min-height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Georgia, serif;
+        background:
+            radial-gradient(circle at 50% 35%, #25324b 0%, #111827 45%, #080b12 100%);
+        color: white;
+    }
+
+    .scene {
+        width: 100%;
+        height: 100vh;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Luna */
+    .moon {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: #f4f0df;
+        top: 8%;
+        right: 15%;
+        box-shadow:
+            0 0 30px rgba(255, 250, 220, .25),
+            0 0 90px rgba(255, 250, 220, .08);
+    }
+
+    .moon::before,
+    .moon::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(170, 165, 145, .18);
+    }
+
+    .moon::before {
+        width: 35px;
+        height: 35px;
+        left: 35px;
+        top: 45px;
+    }
+
+    .moon::after {
+        width: 22px;
+        height: 22px;
+        right: 35px;
+        bottom: 40px;
+    }
+
+    /* Estrellas */
+    .star {
+        position: absolute;
+        color: #fff8d8;
+        font-size: 13px;
+        opacity: .7;
+        animation: twinkle 3s infinite ease-in-out;
+    }
+
+    .s1 { left: 15%; top: 18%; }
+    .s2 { left: 25%; top: 30%; animation-delay: 1s; }
+    .s3 { right: 31%; top: 22%; animation-delay: .5s; }
+    .s4 { right: 20%; top: 38%; animation-delay: 1.7s; }
+    .s5 { left: 12%; top: 45%; animation-delay: 2s; }
+
+    @keyframes twinkle {
+        0%, 100% { opacity: .25; transform: scale(.8); }
+        50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Mapache */
+    .raccoon {
+        position: relative;
+        width: 330px;
+        height: 390px;
+        margin-top: 90px;
+        animation: breathing 4s ease-in-out infinite;
+        z-index: 5;
+    }
+
+    @keyframes breathing {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-7px) scale(1.015); }
+    }
+
+    /* Cuerpo */
+    .body {
+        position: absolute;
+        width: 235px;
+        height: 230px;
+        left: 48px;
+        bottom: 5px;
+        border-radius: 48% 48% 42% 42%;
+        background:
+            radial-gradient(circle at 50% 25%, #aaa8a3 0%, #777773 42%, #444542 80%);
+        box-shadow:
+            inset -18px -20px 30px rgba(0,0,0,.3),
+            inset 15px 10px 25px rgba(255,255,255,.08),
+            0 20px 30px rgba(0,0,0,.35);
+    }
+
+    /* Pecho */
+    .chest {
+        position: absolute;
+        width: 135px;
+        height: 170px;
+        left: 50px;
+        top: 38px;
+        border-radius: 50%;
+        background: radial-gradient(
+            ellipse at center,
+            #d4d1c8 0%,
+            #aaa69c 55%,
+            transparent 72%
+        );
+        opacity: .8;
+    }
+
+    /* Cabeza */
+    .head {
+        position: absolute;
+        width: 265px;
+        height: 220px;
+        left: 33px;
+        top: 15px;
+        border-radius: 48% 48% 45% 45%;
+        background:
+            radial-gradient(circle at 45% 25%, #b5b4af 0%, #858581 38%, #555653 78%);
+        box-shadow:
+            inset -15px -15px 25px rgba(0,0,0,.28),
+            inset 10px 10px 20px rgba(255,255,255,.1),
+            0 15px 25px rgba(0,0,0,.35);
+        z-index: 3;
+    }
+
+    /* Orejas */
+    .ear {
+        position: absolute;
+        width: 70px;
+        height: 82px;
+        top: 0;
+        border-radius: 50%;
+        background: #666762;
+        border: 8px solid #3e403e;
+        z-index: 1;
+    }
+
+    .ear::after {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border-radius: 50%;
+        background: #9c817d;
+        opacity: .65;
+    }
+
+    .ear.left {
+        left: 43px;
+        transform: rotate(-22deg);
+    }
+
+    .ear.right {
+        right: 43px;
+        transform: rotate(22deg);
+    }
+
+    /* Máscara */
+    .mask {
+        position: absolute;
+        width: 235px;
+        height: 105px;
+        left: 15px;
+        top: 73px;
+        border-radius: 50%;
+        background: #353735;
+        transform: rotate(-2deg);
+        box-shadow: inset 0 8px 15px rgba(255,255,255,.04);
+    }
+
+    /* Pelaje de la cara */
+    .cheek {
+        position: absolute;
+        width: 80px;
+        height: 75px;
+        background: #a5a39e;
+        border-radius: 50%;
+        top: 90px;
+    }
+
+    .cheek.left { left: 5px; }
+    .cheek.right { right: 5px; }
+
+    /* Ojos */
+    .eye {
+        position: absolute;
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        background: #151617;
+        top: 88px;
+        z-index: 5;
+        box-shadow:
+            inset 4px 3px 5px rgba(255,255,255,.05),
+            0 2px 8px rgba(0,0,0,.5);
+    }
+
+    .eye.left { left: 61px; }
+    .eye.right { right: 61px; }
+
+    .eye::before {
+        content: "";
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: white;
+        top: 7px;
+        left: 9px;
+        opacity: .9;
+    }
+
+    .eye::after {
+        content: "";
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: white;
+        bottom: 8px;
+        right: 9px;
+        opacity: .45;
+    }
+
+    /* Hocico */
+    .muzzle {
+        position: absolute;
+        width: 115px;
+        height: 75px;
+        left: 75px;
+        top: 118px;
+        border-radius: 50%;
+        background: #b7b4ad;
+        z-index: 6;
+    }
+
+    .nose {
+        position: absolute;
+        width: 34px;
+        height: 24px;
+        border-radius: 55% 55% 45% 45%;
+        background: #171818;
+        left: 40px;
+        top: 8px;
+        z-index: 8;
+    }
+
+    .nose::after {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 5px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.3);
+        top: 4px;
+        left: 7px;
+    }
+
+    /* Boca */
+    .mouth {
+        position: absolute;
+        width: 30px;
+        height: 15px;
+        left: 43px;
+        top: 31px;
+        border-bottom: 2px solid #333;
+        border-radius: 50%;
+        z-index: 8;
+    }
+
+    /* Patitas */
+    .paw {
+        position: absolute;
+        width: 75px;
+        height: 105px;
+        background: #656661;
+        bottom: -8px;
+        border-radius: 50%;
+        z-index: 8;
+        box-shadow: inset -8px -8px 15px rgba(0,0,0,.25);
+    }
+
+    .paw.left { left: 43px; transform: rotate(10deg); }
+    .paw.right { right: 43px; transform: rotate(-10deg); }
+
+    .claw {
+        position: absolute;
+        width: 8px;
+        height: 17px;
+        border-radius: 50%;
+        background: #30312f;
+        bottom: 13px;
+    }
+
+    .c1 { left: 18px; transform: rotate(-15deg); }
+    .c2 { left: 33px; }
+    .c3 { right: 18px; transform: rotate(15deg); }
+
+    /* Colita */
+    .tail {
+        position: absolute;
+        width: 155px;
+        height: 65px;
+        right: -55px;
+        bottom: 50px;
+        border-radius: 50%;
+        background: repeating-linear-gradient(
+            90deg,
+            #666763 0px,
+            #666763 22px,
+            #343634 22px,
+            #343634 42px
+        );
+        transform: rotate(-18deg);
+        z-index: 1;
+        box-shadow: inset -8px -5px 15px rgba(0,0,0,.25);
+    }
+
+    /* Mensaje */
+    .message {
+        position: absolute;
+        bottom: 4%;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        z-index: 20;
+        opacity: 0;
+        animation: appear 2s ease forwards;
+        animation-delay: 1.5s;
+    }
+
+    .message h1 {
+        font-size: 23px;
+        font-weight: normal;
+        letter-spacing: 1px;
+        color: #f3ead2;
+    }
+
+    .message p {
+        margin-top: 8px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        color: #aeb6c4;
+        letter-spacing: 2px;
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    }
+
+    /* Estrellita especial */
+    .special-star {
+        position: absolute;
+        right: 28%;
+        top: 28%;
+        color: #fff4bd;
+        font-size: 20px;
+        animation: floatStar 4s ease-in-out infinite;
+        z-index: 10;
+    }
+
+    @keyframes floatStar {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+            opacity: .5;
+        }
+        50% {
+            transform: translateY(-12px) rotate(15deg);
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .moon {
+            width: 110px;
+            height: 110px;
+            right: 8%;
+        }
+
+        .raccoon {
+            transform: scale(.78);
+        }
+
+        .message h1 {
+            font-size: 18px;
+        }
+
+        .message p {
+            font-size: 11px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <div class="moon"></div>
+
+    <div class="star s1">✦</div>
+    <div class="star s2">·</div>
+    <div class="star s3">✦</div>
+    <div class="star s4">·</div>
+    <div class="star s5">✦</div>
+
+    <div class="special-star">✦</div>
+
+    <div class="raccoon">
+
+        <div class="tail"></div>
+
+        <div class="body">
+            <div class="chest"></div>
+        </div>
+
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+
+        <div class="head">
+
+            <div class="cheek left"></div>
+            <div class="cheek right"></div>
+
+            <div class="mask"></div>
+
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+
+            <div class="muzzle">
+                <div class="nose"></div>
+                <div class="mouth"></div>
+            </div>
+
+        </div>
+
+        <div class="paw left">
+            <span class="claw c1"></span>
+            <span class="claw c2"></span>
+            <span class="claw c3"></span>
+        </div>
+
+        <div class="paw right">
+            <span class="claw c1"></span>
+            <span class="claw c2"></span>
+            <span class="claw c3"></span>
+        </div>
+
+    </div>
+
+    <div class="message">
+        <h1>siempre haces los dias mas lindos, te amoo machape.</h1>
+        <p>🦝</p>
+    </div>
+
+</div>
+
+</body>
+</html>
